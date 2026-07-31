@@ -1,0 +1,11 @@
+# 运行时数据（含真实打卡记录，不入库）
+data.json
+data.json.bak
+*.log
+
+# 依赖（零依赖，无需安装）
+node_modules
+
+# 本地工具/沙盒元数据
+.workbuddy
+.DS_Store

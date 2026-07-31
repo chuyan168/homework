@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>家长管理端 · 学习作业工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <span class="title">👨‍👩‍👦 家长管理端</span>
+    <span class="acct">账号：家长管理员</span>
+  </div>
+
+  <!-- 孩子切换条：多娃管理 -->
+  <div class="child-bar" id="childBar"></div>
+
+  <!-- 顶部4卡片状态栏 -->
+  <div class="stat-row" id="statRow"></div>
+
+  <div class="content">
+    <!-- ===== 学习花园（首页） ===== -->
+    <section id="sec-garden">
+      <!-- 模块1 暑假总计划置顶 -->
+      <div class="card">
+        <div class="chead"><span class="ctitle">📅 暑假总计划</span></div>
+        <div class="plan-fixed" id="planFixed"></div>
+        <div id="tplList"></div>
+        <div class="row-btns">
+          <button class="act-btn" onclick="genDaily()">✅ 一键生成每日固定任务</button>
+          <button class="act-btn ghost" onclick="openCustom()">➕ 添加临时自定义任务</button>
+        </div>
+        <div class="cnote" style="margin-top:10px">任务审核设置：在上方每个模板右侧下拉切换「自动通过 / 人工审核」。</div>
+      </div>
+
+      <!-- 模块2 今日作业清单 -->
+      <div class="card">
+        <div class="chead">
+          <span class="ctitle">📝 今日作业清单</span>
+          <span class="cnote" id="todayDate"></span>
+        </div>
+        <div id="taskList"></div>
+        <div class="row-btns">
+          <button class="act-btn" onclick="batchApprove()">✅ 批量通过待审核</button>
+        </div>
+      </div>
+
+      <!-- 模块3 我的花园·僵尸来袭 -->
+      <div class="card">
+        <div class="chead"><span class="ctitle">🌻 我的花园 · 僵尸来袭</span></div>
+        <div class="track" id="track"></div>
+        <div class="track-info" id="trackInfo"></div>
+        <div class="row-btns">
+          <button class="act-btn ghost" onclick="repel()">🧟 击退僵尸（5☀️/格）</button>
+          <button class="act-btn ghost" onclick="plant()">🌻 种向日葵（3☀️）</button>
+          <button class="act-btn ghost" onclick="fence()">🚧 加固栅栏（30🪙）</button>
+          <button class="act-btn ghost" onclick="openPenalty()">⚙️ 惩罚规则</button>
+        </div>
+      </div>
+
+      <!-- 模块4 家务小红花 -->
+      <div class="card">
+        <div class="chead">
+          <span class="ctitle">🌸 家务记录 · 小红花</span>
+          <span class="cnote">累计 🌸 <b id="hwTotal">0</b></span>
+        </div>
+        <div class="cnote" style="margin-bottom:10px">记录孩子做的家务，发放 1–5 朵小红花鼓励TA！</div>
+        <div id="hwList"></div>
+        <div class="row-btns">
+          <button class="act-btn" onclick="openAddHousework()">➕ 记一笔家务</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 错题汇总 ===== -->
+    <section id="sec-wrong" class="hidden">
+      <div class="card">
+        <div class="chead"><span class="ctitle">📕 错题汇总</span>
+          <button class="mini-btn" onclick="openAddWrong()">+ 收录错题</button></div>
+        <div class="cnote" style="margin-bottom:10px">系统自动收录孩子写错的语文/数学/英语题目，可一键生成新任务加入次日作业。</div>
+        <div id="wrongList"></div>
+      </div>
+    </section>
+
+    <!-- ===== 奖励管理 ===== -->
+    <section id="sec-reward" class="hidden">
+      <div class="card">
+        <div class="chead"><span class="ctitle">🪙 奖励管理</span>
+          <button class="mini-btn" onclick="grantCoin()">+ 发放金币</button>
+          <button class="mini-btn" onclick="openAddReward()">+ 福利</button></div>
+        <div class="cnote" style="margin-bottom:10px">手动发放金币、自定义金币兑换福利（看电视/外出/零食/玩具等）。</div>
+        <div id="rewardList"></div>
+      </div>
+    </section>
+
+    <!-- ===== 家长设置 ===== -->
+    <section id="sec-settings" class="hidden">
+      <div class="card">
+        <div class="chead"><span class="ctitle">⚙️ 家长设置</span></div>
+        <div class="row-btns">
+          <button class="act-btn ghost" onclick="openCycle()">📅 修改打卡周期</button>
+          <button class="act-btn ghost" onclick="openPwd()">🔑 设置访问密码</button>
+        </div>
+        <div class="row-btns">
+          <button class="act-btn ghost" onclick="openPenalty()">⚠️ 调整惩罚规则</button>
+          <button class="act-btn ghost" onclick="openTimeLimit()">⏱ 作业倒计时</button>
+          <button class="act-btn ghost" onclick="exportData()">📤 导出打卡记录</button>
+        </div>
+        <div class="cnote" style="margin-top:12px">当前周期：<span id="cycleTxt"></span></div>
+        <div class="cnote">惩罚规则：<span id="penaltyTxt"></span></div>
+        <div class="cnote">每项作业倒计时：<span id="tlTxt"></span> 分钟（孩子点「开始完成」后生效）</div>
+        <div class="chead" style="margin-top:16px"><span class="ctitle">📜 打卡记录</span></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部固定导航 -->
+  <div class="bottom-nav">
+    <button id="nav-garden" class="on" onclick="go('garden')"><span class="ic">🌻</span>学习花园</button>
+    <button id="nav-wrong" onclick="go('wrong')"><span class="ic">📕</span>错题汇总</button>
+    <button id="nav-reward" onclick="go('reward')"><span class="ic">🪙</span>奖励管理</button>
+    <button id="nav-settings" onclick="go('settings')"><span class="ic">⚙️</span>家长设置</button>
+  </div>
+</div>
+
+<!-- 通用弹窗容器 -->
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+<script src="parent.js"></script>
+</body>
+</html>

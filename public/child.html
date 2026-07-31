@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>孩子打卡端 · 学习作业工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="kid">
+<div class="app">
+  <div class="topbar">
+    <span class="title">🧒 我的暑假打卡</span>
+    <span class="acct" id="acct"></span>
+  </div>
+
+  <!-- 顶部状态（含小红花） -->
+  <div class="stat-row" id="statRow"></div>
+
+  <!-- 主区：待办 + 花园 -->
+  <section id="sec-main" class="content">
+    <div class="sec-title">📋 今日待办</div>
+    <div id="taskList"></div>
+
+    <div class="card" style="margin-top:8px">
+      <div class="sec-title" style="font-size:18px">🌻 我的花园</div>
+      <div class="track" id="track"></div>
+      <div class="track-info" id="trackInfo"></div>
+    </div>
+  </section>
+
+  <!-- 错题复习 -->
+  <section id="sec-wrong" class="content hidden">
+    <div class="sec-title">📕 错题复习 <span style="font-size:13px;color:var(--text-l);font-weight:400">（仅完成，不能修改）</span></div>
+    <div id="wrongList"></div>
+    <button class="big-btn" onclick="go('main')">↩ 返回待办</button>
+  </section>
+
+  <!-- 底部导航 -->
+  <div class="bottom-nav">
+    <button id="nav-main" class="on" onclick="go('main')"><span class="ic">📋</span>今日待办</button>
+    <button id="nav-wrong" onclick="go('wrong')"><span class="ic">📕</span>错题复习</button>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+<script src="child.js"></script>
+</body>
+</html>

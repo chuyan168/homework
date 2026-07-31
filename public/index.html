@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>学习作业工作台 · 入口</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <h1>🌻 学习作业工作台</h1>
+    <div class="sub">三升四暑假打卡 · 双端分离</div>
+    <div class="role-tabs">
+      <button id="tabParent" class="on" onclick="sel('parent')">👨‍👩‍👦 家长端</button>
+      <button id="tabChild" onclick="sel('child')">🧒 孩子端</button>
+    </div>
+    <div class="login-err" id="err"></div>
+
+    <!-- 家长端：输入管理员密码 -->
+    <div id="parentBox">
+      <input id="pwd" type="password" placeholder="请输入管理员密码" autocomplete="off">
+      <button class="btn-primary" onclick="enter()">进 入</button>
+    </div>
+
+    <!-- 孩子端：先选名字，再输密码 -->
+    <div id="childBox" class="hidden">
+      <div class="cnote" style="text-align:left;margin-bottom:8px">① 先选你是谁：</div>
+      <div id="childPick" class="child-pick"></div>
+      <div id="childPwdBox" class="hidden">
+        <div class="cnote" style="text-align:left;margin:12px 0 6px">② 输入你的密码：</div>
+        <input id="cpwd" type="password" placeholder="你的专属密码" autocomplete="off">
+        <button class="btn-primary" onclick="enter()">进 入</button>
+      </div>
+    </div>
+
+    <div class="login-hint" id="hint">家长端：管理员密码（默认1234）</div>
+  </div>
+</div>
+<script>
+var role = 'parent';
+var childPickId = null;   // 选中的孩子 id
+var children = [];
+
+function sel(r){
+  role = r;
+  document.getElementById('tabParent').classList.toggle('on', r==='parent');
+  document.getElementById('tabChild').classList.toggle('on', r==='child');
+  document.getElementById('parentBox').classList.toggle('hidden', r!=='parent');
+  document.getElementById('childBox').classList.toggle('hidden', r!=='child');
+  document.getElementById('cpwd').value='';
+  document.getElementById('pwd').value='';
+  document.getElementById('err').textContent='';
+  if (r==='parent'){
+    document.getElementById('hint').textContent='家长端：管理员密码（默认1234）';
+  } else {
+    document.getElementById('hint').textContent='孩子端：先选名字，再输你的专属密码';
+    loadChildren();
+  }
+}
+
+function loadChildren(){
+  var box = document.getElementById('childPick');
+  box.innerHTML = '<div class="cnote">加载中…</div>';
+  fetch('/api/children?_t=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(d){
+      children = d.children || [];
+      if (children.length === 0){
+        box.innerHTML = '<div class="cnote">还没有孩子，请家长先在管理端添加。</div>';
+        return;
+      }
+      box.innerHTML = children.map(function(c){
+        return '<button class="pick-btn" onclick="pickChild(\''+c.id+'\',\''+c.name.replace(/'/g,"\\'")+'\')">'+c.name+'</button>';
+      }).join('');
+    })
+    .catch(function(err){
+      var loc = window.location.protocol + '//' + window.location.host;
+      box.innerHTML =
+        '<div class="cnote" style="color:#c44">加载失败：'+(err && err.message || err)+'</div>'+
+        '<div class="cnote" style="font-size:12px;margin-top:6px">当前页面地址：'+loc+'<br>请确认已通过 http://localhost:3000 进入（不是 file://）。</div>'+
+        '<button class="btn-primary" style="margin-top:10px" onclick="loadChildren()">重 试</button>';
+    });
+}
+
+function pickChild(id, name){
+  childPickId = id;
+  document.getElementById('cpwd').value='';
+  document.getElementById('childPwdBox').classList.remove('hidden');
+  document.getElementById('hint').textContent = '你是「'+name+'」，请输入你的专属密码';
+  document.getElementById('err').textContent='';
+  document.getElementById('cpwd').focus();
+}
+
+function enter(){
+  document.getElementById('err').textContent='';
+  if (role==='parent'){
+    var pwd = document.getElementById('pwd').value.trim();
+    if(!pwd){ document.getElementById('err').textContent='请输入密码'; return; }
+    fetch('/api/op',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({role:'parent',pw:pwd,op:'__ping'})})
+    .then(function(r){return r.json();}).then(function(d){
+      if(d.error && d.error.indexOf('密码')>=0){ document.getElementById('err').textContent=d.error; return; }
+      sessionStorage.setItem('role','parent'); sessionStorage.setItem('pwd',pwd);
+      location.href='parent.html';
+    }).catch(function(){ document.getElementById('err').textContent='网络错误'; });
+  } else {
+    if(!childPickId){ document.getElementById('err').textContent='请先选择你是谁'; return; }
+    var cpw = document.getElementById('cpwd').value.trim();
+    if(!cpw){ document.getElementById('err').textContent='请输入密码'; return; }
+    fetch('/api/op',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({role:'child',childId:childPickId,pw:cpw,op:'__ping'})})
+    .then(function(r){return r.json();}).then(function(d){
+      if(d.error && d.error.indexOf('密码')>=0){ document.getElementById('err').textContent=d.error; return; }
+      sessionStorage.setItem('role','child');
+      sessionStorage.setItem('pwd',cpw);
+      sessionStorage.setItem('childId',childPickId);
+      location.href='child.html';
+    }).catch(function(){ document.getElementById('err').textContent='网络错误'; });
+  }
+}
+</script>
+</body>
+</html>

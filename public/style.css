@@ -1,0 +1,166 @@
+/* ================= 主题 ================= */
+:root{
+  --grass:#7cc242;        /* 嫩草绿 */
+  --grass-d:#5fa032;
+  --grass-l:#eaf7dd;
+  --cream:#fffdf5;        /* 米白 */
+  --cream-2:#fbf6e9;
+  --ink:#3a4a2f;
+  --text-l:#8a947c;
+  --warn:#e8a13a;
+  --danger:#e0633a;
+  --shadow:0 4px 14px rgba(95,160,50,.18);
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--cream);color:var(--ink)}
+a{color:var(--grass-d);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+.hidden{display:none !important}
+
+/* ================= 登录页 ================= */
+.login-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--grass-l),var(--cream));padding:24px}
+.login-card{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:34px 26px;width:min(420px,92vw);text-align:center}
+.login-card h1{font-size:24px;margin:0 0 6px;color:var(--grass-d)}
+.login-card .sub{color:var(--text-l);font-size:14px;margin-bottom:22px}
+.role-tabs{display:flex;gap:10px;margin-bottom:18px}
+.role-tabs button{flex:1;padding:14px 8px;border-radius:14px;background:var(--cream-2);font-size:15px;font-weight:600;color:var(--text-l);border:2px solid transparent}
+.role-tabs button.on{background:var(--grass-l);color:var(--grass-d);border-color:var(--grass)}
+.login-card input{width:100%;padding:14px 16px;border:2px solid var(--grass-l);border-radius:14px;font-size:17px;margin-bottom:14px;background:var(--cream)}
+.login-card input:focus{border-color:var(--grass)}
+.btn-primary{width:100%;padding:15px;border-radius:14px;background:var(--grass);color:#fff;font-size:17px;font-weight:700;box-shadow:var(--shadow)}
+.btn-primary:active{transform:scale(.98)}
+.login-hint{margin-top:14px;font-size:12px;color:var(--text-l)}
+.login-err{color:var(--danger);font-size:13px;min-height:18px;margin-bottom:6px}
+
+/* ================= 通用布局 ================= */
+.app{display:flex;flex-direction:column;min-height:100vh}
+.topbar{padding:14px 16px;background:var(--grass);color:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow);position:sticky;top:0;z-index:10}
+.topbar .title{font-weight:700;font-size:16px}
+.topbar .acct{font-size:12px;opacity:.9}
+
+/* 4卡片状态栏 */
+.stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:14px;background:var(--cream)}
+.stat-card{background:#fff;border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat-card .v{font-size:20px;font-weight:800;color:var(--grass-d)}
+.stat-card .l{font-size:11px;color:var(--text-l);margin-top:3px}
+
+.content{flex:1;overflow-y:auto;padding:14px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.card .chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card .ctitle{font-weight:700;font-size:16px;color:var(--ink)}
+.card .cnote{font-size:12px;color:var(--text-l)}
+
+/* 模块标题条（家长端固定文字） */
+.plan-fixed{background:var(--grass-l);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--grass-d);font-weight:600;line-height:1.7;margin-bottom:12px}
+
+/* 模板列表 */
+.tpl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--grass-l)}
+.tpl:last-child{border-bottom:none}
+.tpl .nm{flex:1;font-size:14px}
+.tpl select{padding:6px 8px;border-radius:8px;border:1px solid var(--grass-l);background:var(--cream);font-size:13px}
+.mini-btn{padding:8px 12px;border-radius:10px;background:var(--grass-l);color:var(--grass-d);font-size:13px;font-weight:600}
+.mini-btn:active{transform:scale(.97)}
+.row-btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.act-btn{padding:12px 14px;border-radius:12px;background:var(--grass);color:#fff;font-weight:700;font-size:14px;flex:1;text-align:center}
+.act-btn.ghost{background:var(--cream-2);color:var(--grass-d)}
+.act-btn.warn{background:var(--warn)}
+.act-btn.danger{background:var(--danger)}
+
+/* 任务条目 */
+.task{display:flex;align-items:center;gap:12px;padding:12px;background:var(--cream);border-radius:12px;margin-bottom:10px}
+.task .nm{flex:1;font-size:14px}
+.task .meta{font-size:11px;color:var(--text-l);margin-top:2px}
+.badge{font-size:11px;padding:3px 8px;border-radius:8px;font-weight:700}
+.b-pending{background:#fff0d6;color:var(--warn)}
+.b-submitted{background:#e3f0ff;color:#3a7bd5}
+.b-approved,.b-done{background:var(--grass-l);color:var(--grass-d)}
+.b-rejected,.b-failed{background:#ffe2da;color:var(--danger)}
+.evi{width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid var(--grass-l)}
+.evi-audio{font-size:11px;color:var(--grass-d)}
+
+/* 圆形勾选框 */
+.ck{width:30px;height:30px;border-radius:50%;border:3px solid var(--grass);flex:none;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;background:transparent}
+.ck.on{background:var(--grass)}
+.task.done{opacity:.55}
+.task.done .nm{text-decoration:line-through}
+
+/* 僵尸跑道 */
+.track{display:flex;gap:6px;align-items:center;margin:14px 0;overflow-x:auto;padding:6px 2px}
+.cell{width:38px;height:38px;border-radius:10px;background:var(--cream-2);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;border:1px solid var(--grass-l)}
+.cell.home{background:var(--grass-l);border-color:var(--grass)}
+.cell.zombie{background:#e9f7e0}
+.track-info{font-size:13px;color:var(--text-l);text-align:center;margin-top:6px}
+.track-info b{color:var(--grass-d)}
+
+/* 底部导航 */
+.bottom-nav{display:flex;background:#fff;border-top:1px solid var(--grass-l);position:sticky;bottom:0;z-index:10}
+.bottom-nav button{flex:1;padding:10px 4px;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--text-l)}
+.bottom-nav button .ic{font-size:20px}
+.bottom-nav button.on{color:var(--grass-d);font-weight:700}
+
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal{background:#fff;border-radius:18px;padding:20px;width:min(420px,94vw);max-height:86vh;overflow-y:auto}
+.modal h3{margin:0 0 14px;font-size:17px;color:var(--grass-d)}
+.modal label{display:block;font-size:13px;color:var(--text-l);margin:10px 0 4px}
+.modal input,.modal textarea,.modal select{width:100%;padding:11px 12px;border:2px solid var(--grass-l);border-radius:10px;font-size:15px;background:var(--cream);font-family:inherit}
+.modal textarea{min-height:70px}
+.modal-btns{display:flex;gap:10px;margin-top:16px}
+
+/* toast */
+.toast{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:rgba(58,74,47,.92);color:#fff;padding:11px 20px;border-radius:30px;font-size:14px;z-index:99;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* ================= 孩子端（横屏、大字卡通） ================= */
+.kid .topbar{background:var(--grass)}
+.kid .stat-row{grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}
+.kid .stat-card{background:var(--grass-l);padding:10px 4px}
+.kid .stat-card .v{font-size:18px}
+.kid .stat-card .l{font-size:10px}
+.kid .task{background:#fff;border:2px solid var(--grass-l);padding:16px}
+.kid .task .nm{font-size:18px;font-weight:600}
+.kid .ck{width:42px;height:42px;border-width:4px;font-size:24px}
+.kid .act-btn{font-size:18px;padding:16px}
+.kid .card{background:#fff}
+.kid .big-btn{width:100%;padding:20px;border-radius:18px;background:var(--grass);color:#fff;font-size:22px;font-weight:800;box-shadow:var(--shadow);margin-top:14px}
+.kid .big-btn:active{transform:scale(.98)}
+.kid .sec-title{font-size:22px;font-weight:800;color:var(--grass-d);margin:6px 0 14px;display:flex;align-items:center;gap:8px}
+
+/* 庆祝动画 */
+.celebrate{position:fixed;inset:0;background:rgba(124,194,66,.25);display:flex;align-items:center;justify-content:center;z-index:80;animation:pop .5s}
+.celebrate .box{background:#fff;border-radius:24px;padding:30px 40px;text-align:center;box-shadow:var(--shadow);animation:pop .5s}
+.celebrate .box .em{font-size:54px}
+.celebrate .box .tx{font-size:22px;font-weight:800;color:var(--grass-d);margin-top:10px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ================= 逐项挑战：僵尸逼近狗狗 ================= */
+.challenge{width:100%;margin-top:10px;padding-top:10px;border-top:1px dashed var(--grass-l);display:flex;flex-direction:column;gap:8px}
+.start-btn{background:linear-gradient(180deg,var(--grass),var(--grass-d));color:#fff;border:none;border-radius:14px;padding:14px 20px;font-size:18px;font-weight:800;box-shadow:var(--shadow);cursor:pointer}
+.start-btn:active{transform:scale(.97)}
+.chint{font-size:12px;color:var(--text-l)}
+.clane{display:flex;gap:4px;background:linear-gradient(90deg,#eaf7dd,#d6efc0);border:2px solid var(--grass-l);border-radius:12px;padding:8px;overflow:hidden}
+.cl-cell{flex:1;height:34px;display:flex;align-items:center;justify-content:center;font-size:22px;border-radius:8px;background:rgba(255,255,255,.5)}
+.cl-cell.dog{background:#fff3d6;border:1px solid #f0c869}
+.cl-cell.z{background:#fde2e2;animation:zshake .5s infinite}
+@keyframes zshake{0%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}100%{transform:translateX(0)}}
+.crow{display:flex;align-items:center;gap:10px}
+.ctime{font-size:15px;font-weight:800;color:var(--grass-d)}
+.ctime.running{color:#e08a00}
+.ctime.eaten{color:var(--danger)}
+.ctime.safe{color:var(--grass-d)}
+.csafe{font-size:14px;color:var(--grass-d);font-weight:700}
+
+/* ================= 家长端 · 孩子切换条 ================= */
+.child-bar{display:flex;gap:8px;padding:10px 12px;background:var(--cream-2);overflow-x:auto;border-bottom:1px solid var(--grass-l);align-items:center}
+.cb-tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 16px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;border:2px solid transparent;white-space:nowrap;flex:none}
+.cb-tab.on{background:var(--grass);color:#fff;border-color:var(--grass-d)}
+.cb-tab .cb-badge{font-size:10px;font-weight:600;opacity:.85}
+.cb-add,.cb-mgr{padding:8px 12px;border-radius:12px;background:#fff;color:var(--grass-d);font-weight:700;font-size:13px;border:2px dashed var(--grass);white-space:nowrap;flex:none}
+.cb-mgr{border-style:solid;background:var(--cream)}
+
+/* ================= 登录页 · 孩子名字选择 ================= */
+.child-pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pick-btn{flex:1;min-width:80px;padding:14px 8px;border-radius:14px;background:var(--cream-2);font-size:15px;font-weight:700;color:var(--grass-d);border:2px solid var(--grass-l)}
+.pick-btn:active{transform:scale(.97)}
+#cpwd{width:100%;padding:14px 16px;border:2px solid var(--grass-l);border-radius:14px;font-size:17px;margin-bottom:14px;background:var(--cream)}
